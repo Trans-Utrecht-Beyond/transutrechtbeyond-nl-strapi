@@ -593,6 +593,7 @@ export interface ApiEventEvent extends Struct.CollectionTypeSchema {
         };
       }>;
     Host: Schema.Attribute.Relation<'oneToOne', 'api::person.person'>;
+    Hosts: Schema.Attribute.Relation<'oneToMany', 'api::person.person'>;
     LengthInHours: Schema.Attribute.Decimal &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -603,6 +604,7 @@ export interface ApiEventEvent extends Struct.CollectionTypeSchema {
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::event.event'>;
     publishedAt: Schema.Attribute.DateTime;
+    Sober: Schema.Attribute.Boolean & Schema.Attribute.Required;
     Start: Schema.Attribute.DateTime &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -637,6 +639,12 @@ export interface ApiGlobalInformationGlobalInformation
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    EventPageHeaderText: Schema.Attribute.Blocks &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -751,6 +759,7 @@ export interface ApiPermalinkPermalink extends Struct.CollectionTypeSchema {
 export interface ApiPersonPerson extends Struct.CollectionTypeSchema {
   collectionName: 'people';
   info: {
+    description: '';
     displayName: 'Person';
     pluralName: 'people';
     singularName: 'person';
@@ -764,12 +773,6 @@ export interface ApiPersonPerson extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
-    BoardMember: Schema.Attribute.Boolean &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: false;
-        };
-      }>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -792,12 +795,6 @@ export interface ApiPersonPerson extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;
-        };
-      }>;
-    Pronouns: Schema.Attribute.String &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
         };
       }>;
     publishedAt: Schema.Attribute.DateTime;
