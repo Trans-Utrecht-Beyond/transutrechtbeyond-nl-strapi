@@ -37,12 +37,26 @@ export interface GeneralLink extends Struct.ComponentSchema {
   };
 }
 
+export interface GeneralMenuItem extends Struct.ComponentSchema {
+  collectionName: 'components_general_menu_items';
+  info: {
+    displayName: 'Menu item';
+    icon: 'bulletList';
+  };
+  attributes: {
+    Children: Schema.Attribute.Component<'general.link', true>;
+    Label: Schema.Attribute.String;
+    Target: Schema.Attribute.String;
+  };
+}
+
 declare module '@strapi/strapi' {
-  export module Public {
+  export namespace Public {
     export interface ComponentSchemas {
       'article.basic-text': ArticleBasicText;
       'footer.section': FooterSection;
       'general.link': GeneralLink;
+      'general.menu-item': GeneralMenuItem;
     }
   }
 }

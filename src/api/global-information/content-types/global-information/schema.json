@@ -34,6 +34,16 @@
           "localized": true
         }
       }
+    },
+    "Menu": {
+      "type": "component",
+      "repeatable": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "component": "general.menu-item"
     }
   }
 }

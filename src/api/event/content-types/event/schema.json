@@ -60,11 +60,6 @@
     "Sober": {
       "type": "boolean",
       "required": true
-    },
-    "Host": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::person.person"
     }
   }
 }

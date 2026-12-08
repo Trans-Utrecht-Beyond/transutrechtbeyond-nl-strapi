@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_general_menu_items",
+  "info": {
+    "displayName": "Menu item",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "Label": {
+      "type": "string"
+    },
+    "Target": {
+      "type": "string"
+    },
+    "Children": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general.link"
+    }
+  }
+}
